@@ -6,14 +6,18 @@ import prisma from "@/lib/prisma"
 
 import ExpressionDetailClient from "./ExpressionDetailClient"
 
-type Props = PageProps<"/[locale]/expressions/[id]">
+type PageParams = Promise<{ id: string; locale: string }>
 
 function expressionUrl(locale: string, id: string): string {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`
   return `${baseUrl}${prefix}/expressions/${id}`
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: PageParams
+}): Promise<Metadata> {
   const { id, locale } = await params
 
   const expression = await prisma.expression.findUnique({
@@ -69,7 +73,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ExpressionDetailPage({ params }: Props) {
+export default async function ExpressionDetailPage({
+  params,
+}: {
+  params: PageParams
+}) {
   const { id, locale } = await params
 
   const expression = await prisma.expression.findUnique({

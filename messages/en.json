@@ -16,6 +16,7 @@
   },
   "selectSort": {
     "title": "Sort",
+    "time": "Newest First",
     "random": "Random",
     "popularity": "Most Popular"
   },

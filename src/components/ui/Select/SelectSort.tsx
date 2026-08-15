@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-type SortOption = "popularity" | "random"
+type SortOption = "popularity" | "random" | "time"
 
 type SelectSortProps = {
   value?: SortOption
@@ -39,7 +39,13 @@ const SelectSort: FC<SelectSortProps> = ({
       <Select
         value={value}
         onValueChange={(val) =>
-          onChange?.(val === "popularity" ? "popularity" : "random")
+          onChange?.(
+            val === "popularity"
+              ? "popularity"
+              : val === "time"
+                ? "time"
+                : "random",
+          )
         }
         disabled={disabled}
       >
@@ -47,6 +53,7 @@ const SelectSort: FC<SelectSortProps> = ({
           <SelectValue placeholder={t("selectSort.title")} />
         </SelectTrigger>
         <SelectContent>
+          <SelectItem value="time">{t("selectSort.time")}</SelectItem>
           <SelectItem value="random">{t("selectSort.random")}</SelectItem>
           <SelectItem value="popularity">
             {t("selectSort.popularity")}

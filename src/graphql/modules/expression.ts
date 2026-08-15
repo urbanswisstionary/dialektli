@@ -113,6 +113,7 @@ const ExpressionsQueryInput = builder.inputType("ExpressionsQueryInput", {
     language: t.field({ type: Language }),
     authorName: t.string(),
     sortByPopularity: t.boolean(),
+    sortByTime: t.boolean(),
   }),
 })
 
@@ -146,6 +147,7 @@ builder.queryFields((t) => ({
         language,
         authorName,
         sortByPopularity,
+        sortByTime,
       } = data
       const expressionsWhere: Prisma.ExpressionFindManyArgs = {
         where: {
@@ -171,28 +173,38 @@ builder.queryFields((t) => ({
         },
       }
 
-      const orderBy = randomPick([
-        "id",
-        "title",
-        "definition",
-        "cantons",
-        "gender",
-        "type",
-        "authorId",
-        "updatedAt",
-        "createdAt",
-      ] as (keyof Prisma.ExpressionOrderByWithRelationInput)[])
+      let orderBy:
+        | Prisma.ExpressionOrderByWithRelationInput
+        | Prisma.ExpressionOrderByWithRelationInput[] = []
+
+      if (sortByTime) {
+        orderBy = { createdAt: "desc" }
+      } else if (sortByPopularity) {
+        orderBy = { likes: { _count: "desc" } }
+      } else if (q) {
+        orderBy = { title: "asc" }
+      } else {
+        const randomField = randomPick([
+          "id",
+          "title",
+          "definition",
+          "cantons",
+          "gender",
+          "type",
+          "authorId",
+          "updatedAt",
+          "createdAt",
+        ] as (keyof Prisma.ExpressionOrderByWithRelationInput)[])
+        const randomOrder = randomPick(["asc", "desc"])
+        orderBy = { [randomField]: randomOrder }
+      }
 
       const [expressions, count] = await prisma.$transaction([
         prisma.expression.findMany({
           where: expressionsWhere.where,
           skip: offset ?? undefined,
           take: limit ?? undefined,
-          orderBy: sortByPopularity
-            ? { likes: { _count: "desc" } }
-            : q
-              ? { title: "asc" }
-              : { [orderBy]: randomPick([`asc`, `desc`]) },
+          orderBy,
         }),
         prisma.expression.count({ where: expressionsWhere.where }),
       ])

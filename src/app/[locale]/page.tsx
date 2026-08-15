@@ -22,7 +22,7 @@ const ExpressionCardsList = dynamic(
 )
 
 export default function HomePage() {
-  const { q, canton, firstChar, language, sortByPopularity } =
+  const { q, canton, firstChar, language, sortByPopularity, sortByTime } =
     useExpressionsFilters()
   const { onDataCountChange, ...paginationProps } = usePaginationState()
 
@@ -38,6 +38,7 @@ export default function HomePage() {
     firstChar,
     language,
     sortByPopularity,
+    sortByTime,
   })
 
   const expressionsQuery =
