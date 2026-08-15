@@ -1,47 +1,4 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/nemotron-3-ultra-free",
-  "skills": [
-    "software-architect",
-    "domain-model",
-    "tdd",
-    "qa",
-    "git-master",
-    "frontend-ui-ux",
-    "typescript-fullstack",
-    "conventional-commits",
-    "code-reviewer-persona",
-    "security-auditor",
-    "testing-strategy",
-    "request-refactor-plan",
-    "improve-codebase-architecture",
-    "error-handling-strategist",
-    "api-contract-designer",
-    "ubiquitous-language",
-    "zoom-out",
-    "setup-pre-commit"
-  ],
-  "agent": {
-    "sisyphus": {
-      "model": "opencode/nemotron-3-ultra-free"
-    },
-    "sisyphus-junior": {
-      "model": "opencode/laguna-s-2.1-free"
-    },
-    "oracle": {
-      "model": "opencode/nemotron-3-ultra-free"
-    },
-    "librarian": {
-      "model": "opencode/north-mini-code-free"
-    },
-    "explore": {
-      "model": "opencode/ling-3.0-tiny-free"
-    },
-    "metis": {
-      "model": "opencode/nemotron-3-ultra-free"
-    },
-    "momus": {
-      "model": "opencode/nemotron-3-ultra-free"
-    }
-  }
+  "model": "opencode/nemotron-3-ultra-free"
 }
