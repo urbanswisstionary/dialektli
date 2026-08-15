@@ -27,6 +27,7 @@ export const useExpressionsFilters = () => {
   const firstChar = searchParams.get("firstChar")
   const language = searchParams.get("language")
   const sortByPopularity = searchParams.get("sortByPopularity") === "true"
+  const sortByTime = searchParams.get("sortByTime") === "true"
 
   const { sanitizedCanton, sanitizedFirstChar, sanitizedLanguage, sanitizedQ } =
     useMemo(() => {
@@ -45,6 +46,7 @@ export const useExpressionsFilters = () => {
     firstChar: sanitizedFirstChar,
     language: sanitizedLanguage,
     sortByPopularity: sortByPopularity,
+    sortByTime: sortByTime,
   }
 }
 
@@ -57,9 +59,15 @@ const ExpressionFilters: FC<ExpressionFiltersProps> = ({ loading }) => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const { q, canton, firstChar, language, sortByPopularity } =
+  const { q, canton, firstChar, language, sortByPopularity, sortByTime } =
     useExpressionsFilters()
   const hasActiveFilters = !!(q || canton || language || firstChar)
+
+  const currentSortValue = sortByTime
+    ? "time"
+    : sortByPopularity
+      ? "popularity"
+      : "random"
 
   return (
     <>
@@ -86,10 +94,11 @@ const ExpressionFilters: FC<ExpressionFiltersProps> = ({ loading }) => {
         />
 
         <SelectSort
-          value={sortByPopularity ? "popularity" : "random"}
+          value={currentSortValue}
           onChange={(val) =>
             setQueryOnPage(router, pathname, searchParams, {
               sortByPopularity: val === "popularity" ? "true" : null,
+              sortByTime: val === "time" ? "true" : null,
             })
           }
           disabled={loading}

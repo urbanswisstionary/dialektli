@@ -158,6 +158,7 @@ input ExpressionsQueryInput {
   offset: Int
   q: String
   sortByPopularity: Boolean
+  sortByTime: Boolean
 }
 
 type ExpressionsWithCount {

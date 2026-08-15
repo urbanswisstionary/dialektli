@@ -8,14 +8,18 @@ import { routing } from "@/i18n/routing"
 
 import AuthorPageClient from "./AuthorPageClient"
 
-type Props = PageProps<"/[locale]/author/[name]">
+type PageParams = Promise<{ name: string; locale: string }>
 
 function authorUrl(locale: string, name: string): string {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`
   return `${baseUrl}${prefix}/author/${encodeURIComponent(name)}`
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: PageParams
+}): Promise<Metadata> {
   const { name, locale } = await params
   const authorName = decodeURIComponent(name)
   const t = await getTranslations({
@@ -64,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function AuthorPage({ params }: Props) {
+export default async function AuthorPage({ params }: { params: PageParams }) {
   const { name } = await params
   const authorName = decodeURIComponent(name)
 

@@ -179,6 +179,7 @@ export type ExpressionsQueryInput = {
   offset?: InputMaybe<Scalars['Int']['input']>;
   q?: InputMaybe<Scalars['String']['input']>;
   sortByPopularity?: InputMaybe<Scalars['Boolean']['input']>;
+  sortByTime?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type ExpressionsWithCount = {
